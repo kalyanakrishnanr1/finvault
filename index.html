@@ -198,4 +198,1514 @@
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .grid-2, .
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card { cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
+    .kpi-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-top: 6px; }
+    .kpi-meta { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+      background: var(--surface-2); color: var(--text);
+    }
+    .btn:hover { filter: brightness(0.96); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); filter: none; }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-success { background: var(--success-soft); color: var(--success); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-icon { padding: 7px 9px; }
+
+    /* Forms */
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--text); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+    .radio-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .radio-toggle label { cursor: pointer; }
+    .radio-toggle input { display: none; }
+    .radio-pill {
+      display: block; text-align: center; padding: 9px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 700; color: var(--text-muted);
+      background: var(--surface-2);
+    }
+    .radio-toggle input[value="expense"]:checked + .radio-pill { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .radio-toggle input[value="income"]:checked + .radio-pill { background: var(--success); color: #fff; border-color: var(--success); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-indigo { background: rgba(99, 102, 241, 0.16); color: #6366f1; }
+    .b-emerald { background: rgba(16, 185, 129, 0.16); color: #059669; }
+    .b-sky { background: rgba(14, 165, 233, 0.16); color: #0284c7; }
+    .b-amber { background: rgba(245, 158, 11, 0.16); color: #d97706; }
+    .b-rose { background: rgba(244, 63, 94, 0.16); color: #e11d48; }
+    .b-violet { background: rgba(139, 92, 246, 0.16); color: #7c3aed; }
+    html.dark .b-indigo { color: #a5b4fc; }
+    html.dark .b-emerald { color: #6ee7b7; }
+    html.dark .b-sky { color: #7dd3fc; }
+    html.dark .b-amber { color: #fcd34d; }
+    html.dark .b-rose { color: #fda4af; }
+    html.dark .b-violet { color: #c4b5fd; }
+
+    /* Progress Bars */
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.3s ease; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: var(--surface-2); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Helpers */
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+    .text-warning { color: var(--warning); }
+    .text-primary { color: var(--primary-text); }
+    .text-muted { color: var(--text-muted); }
+    .text-right { text-align: right; }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .flex-wrap { flex-wrap: wrap; }
+    .gap-1 { gap: 6px; }
+    .gap-2 { gap: 10px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 10px; }
+    .mt-3 { margin-top: 16px; }
+    .mt-4 { margin-top: 22px; }
+    .mb-2 { margin-bottom: 10px; }
+    .mb-3 { margin-bottom: 16px; }
+    .hidden { display: none !important; }
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--text-muted); font-size: 13.5px; }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 150px 140px 160px 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 768px) { .filter-bar { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .filter-bar { grid-template-columns: 1fr; } }
+
+    .reminder-item {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+
+    /* Modals & Toasts */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.65);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal {
+      width: 100%; max-width: 500px;
+      max-height: 90vh; overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-title { font-size: 17px; font-weight: 800; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    .toast-wrap {
+      position: fixed; bottom: 20px; right: 20px; z-index: 80;
+      display: flex; flex-direction: column; gap: 8px;
+      max-width: 340px;
+    }
+    @media (max-width: 900px) { .toast-wrap { bottom: 76px; right: 12px; left: 12px; max-width: none; } }
+    .toast {
+      padding: 11px 14px; border-radius: var(--radius-sm);
+      background: var(--text); color: var(--bg);
+      font-size: 13px; font-weight: 600;
+      box-shadow: var(--shadow-md);
+      animation: fadeIn 0.2s ease;
+    }
+    .toast.success { background: var(--success); color: #fff; }
+    .toast.error { background: var(--danger); color: #fff; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-view { animation: fadeIn 0.18s ease; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">F</div>
+        <div>
+          <div class="brand-title">FinVault</div>
+          <div class="brand-sub">100% Local & Private</div>
+        </div>
+      </div>
+
+      <div class="profile-box">
+        <label for="desktop-profile-select">Active Profile</label>
+        <div class="profile-row">
+          <select id="desktop-profile-select" onchange="setActiveProfile(this.value)"></select>
+          <button class="btn btn-outline btn-sm btn-icon" title="Manage Profiles" onclick="openProfileManager()">⚙️</button>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktop-nav"></nav>
+
+      <div style="border-top: 1px solid var(--border); padding-top: 12px;">
+        <button class="btn btn-outline" style="width:100%;" onclick="toggleTheme()">
+          <span id="theme-btn-label">🌙 Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-area">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <div class="flex items-center gap-2">
+          <div class="brand-icon" style="width:30px;height:30px;font-size:14px;">F</div>
+          <strong style="font-size:16px;font-weight:800;">FinVault</strong>
+        </div>
+        <div class="flex items-center gap-1" style="max-width:62%;">
+          <select id="mobile-profile-select" onchange="setActiveProfile(this.value)" style="padding:6px 8px;font-size:12px;"></select>
+          <button class="btn btn-outline btn-sm btn-icon" title="Manage Profiles" onclick="openProfileManager()">⚙️</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="view-dashboard" class="tab-view"></section>
+        <section id="view-bankAccounts" class="tab-view hidden"></section>
+        <section id="view-moneyManager" class="tab-view hidden"></section>
+        <section id="view-mutualFunds" class="tab-view hidden"></section>
+        <section id="view-insurance" class="tab-view hidden"></section>
+        <section id="view-creditCards" class="tab-view hidden"></section>
+        <section id="view-loans" class="tab-view hidden"></section>
+        <section id="view-settings" class="tab-view hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" id="mobile-nav"></nav>
+
+  <!-- Modal Container -->
+  <div id="modal-root" class="hidden"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="toast-wrap"></div>
+
+  <script>
+    /* =====================================================================
+       FINVAULT STATE, CONSTANTS & OFFLINE STORAGE
+       ===================================================================== */
+    const STORAGE_KEY = 'finvault_v2_data';
+    const THEME_KEY = 'finvault_theme';
+
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Dashboard', short: 'Home', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>' },
+      { id: 'bankAccounts', label: 'Bank Accounts', short: 'Banks', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3"/></svg>' },
+      { id: 'moneyManager', label: 'Money Manager', short: 'Money', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>' },
+      { id: 'mutualFunds', label: 'Mutual Funds', short: 'Funds', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>' },
+      { id: 'insurance', label: 'Insurance & Renewals', short: 'Insure', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' },
+      { id: 'creditCards', label: 'Credit Card Bills', short: 'Cards', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>' },
+      { id: 'loans', label: 'Outstanding Loans', short: 'Loans', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>' },
+      { id: 'settings', label: 'Privacy & Settings', short: 'Settings', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' }
+    ];
+
+    const COLORS = {
+      indigo: { label: 'Indigo', cls: 'b-indigo', hex: '#6366f1' },
+      emerald: { label: 'Emerald', cls: 'b-emerald', hex: '#10b981' },
+      sky: { label: 'Sky', cls: 'b-sky', hex: '#0ea5e9' },
+      amber: { label: 'Amber', cls: 'b-amber', hex: '#f59e0b' },
+      rose: { label: 'Rose', cls: 'b-rose', hex: '#f43f5e' },
+      violet: { label: 'Violet', cls: 'b-violet', hex: '#8b5cf6' }
+    };
+
+    const BANK_TYPES = ['Savings', 'Current', 'Salary', 'Cash/Wallet', 'Other'];
+    const TX_CATEGORIES = ['Food & Dining', 'Groceries', 'Transport', 'Utilities', 'Shopping', 'Health', 'Salary', 'Freelance', 'Other'];
+    const PAYMENT_MODES = ['UPI', 'Credit Card', 'Debit Card', 'Cash', 'Net Banking'];
+    const INS_TYPES = ['Term', 'Health', 'Vehicle', 'Other'];
+
+    let currentTab = 'dashboard';
+    let mmFilters = { month: new Date().toISOString().slice(0, 7), type: 'all', category: 'all', search: '' };
+    let state = null;
+
+    /* Helper Functions */
+    function uid(prefix = 'id') { return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`; }
+    function escapeHTML(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+    function formatINR(num) {
+      const n = Number(num) || 0;
+      return '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+    }
+    function dateOffset(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+    function daysUntil(dateStr) {
+      if (!dateStr) return 9999;
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + 'T00:00:00');
+      return Math.round((target - today) / 86400000);
+    }
+    function addOneMonth(dateStr) {
+      const d = dateStr ? new Date(dateStr + 'T00:00:00') : new Date();
+      d.setMonth(d.getMonth() + 1);
+      return d.toISOString().slice(0, 10);
+    }
+    function formatShortDate(dateStr) {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+    function isAllProfiles() { return state.activeProfileId === 'all'; }
+    function filterByProfile(arr) {
+      return isAllProfiles() ? arr : arr.filter(x => x.profileId === state.activeProfileId);
+    }
+    function getProfile(id) { return state.profiles.find(p => p.id === id) || state.profiles[0]; }
+    function getBank(id) { return id ? state.bankAccounts.find(b => b.id === id) || null : null; }
+
+    function profileBadge(profileId) {
+      const p = getProfile(profileId);
+      if (!p) return '';
+      const c = COLORS[p.color] || COLORS.indigo;
+      return `<span class="badge ${c.cls}">${escapeHTML(p.emoji)} ${escapeHTML(p.name)}</span>`;
+    }
+    function bankBadge(bankId) {
+      const b = getBank(bankId);
+      if (!b) return '';
+      const c = COLORS[b.color] || COLORS.indigo;
+      const tail = b.last4 ? ` ••${escapeHTML(b.last4)}` : '';
+      return `<span class="badge ${c.cls}">🏦 ${escapeHTML(b.accountName)}${tail}</span>`;
+    }
+
+    function showToast(msg, type = 'success') {
+      const root = document.getElementById('toast-root');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      root.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    /* Clean Default Data (Starts at 0 Values on First Load) */
+    function getDefaultData() {
+      return {
+        activeProfileId: 'prof-self',
+        profiles: [
+          { id: 'prof-self', name: 'Primary (Self)', relationship: 'Self', emoji: '👤', color: 'indigo' }
+        ],
+        bankAccounts: [],
+        transactions: [],
+        mutualFunds: [],
+        insurance: [],
+        creditCards: [],
+        loans: []
+      };
+    }
+
+    function normalizeState(raw) {
+      if (!raw || typeof raw !== 'object') return getDefaultData();
+      const profiles = Array.isArray(raw.profiles) && raw.profiles.length > 0
+        ? raw.profiles.map(p => ({
+            id: p.id || uid('prof'),
+            name: p.name || 'Profile',
+            relationship: p.relationship || 'Other',
+            emoji: p.emoji || '👤',
+            color: COLORS[p.color] ? p.color : 'indigo'
+          }))
+        : getDefaultData().profiles;
+      const defaultPid = profiles[0].id;
+      const ensurePid = arr => Array.isArray(arr)
+        ? arr.map(item => ({ ...item, profileId: item.profileId && profiles.some(p => p.id === item.profileId) ? item.profileId : defaultPid }))
+        : [];
+      const bankAccounts = ensurePid(raw.bankAccounts).map(b => ({
+        id: b.id || uid('ba'),
+        profileId: b.profileId,
+        bankName: b.bankName || 'Bank',
+        accountName: b.accountName || b.bankName || 'Account',
+        accountType: BANK_TYPES.includes(b.accountType) ? b.accountType : 'Savings',
+        last4: String(b.last4 || '').replace(/\D/g, '').slice(-4),
+        balance: Number(b.balance ?? b.openingBalance ?? 0),
+        color: COLORS[b.color] ? b.color : 'indigo'
+      }));
+      const validBanks = new Set(bankAccounts.map(b => b.id));
+      const transactions = ensurePid(raw.transactions).map(t => ({
+        ...t,
+        bankAccountId: t.bankAccountId && validBanks.has(t.bankAccountId) ? t.bankAccountId : null,
+        amount: Number(t.amount) || 0
+      }));
+      const activeProfileId = raw.activeProfileId === 'all' || profiles.some(p => p.id === raw.activeProfileId) ? raw.activeProfileId : defaultPid;
+      return {
+        activeProfileId,
+        profiles,
+        bankAccounts,
+        transactions,
+        mutualFunds: ensurePid(raw.mutualFunds),
+        insurance: ensurePid(raw.insurance),
+        creditCards: ensurePid(raw.creditCards),
+        loans: ensurePid(raw.loans)
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultData();
+        return normalizeState(JSON.parse(raw));
+      } catch (e) {
+        return getDefaultData();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Could not save to localStorage.', 'error');
+      }
+      renderAll();
+    }
+
+    /* Bank Balance Sync Logic */
+    function applyTxToBank(tx) {
+      if (!tx || !tx.bankAccountId) return;
+      const b = getBank(tx.bankAccountId);
+      if (!b) return;
+      const amt = Number(tx.amount) || 0;
+      b.balance = Number(b.balance || 0) + (tx.type === 'income' ? amt : -amt);
+    }
+    function revertTxFromBank(tx) {
+      if (!tx || !tx.bankAccountId) return;
+      const b = getBank(tx.bankAccountId);
+      if (!b) return;
+      const amt = Number(tx.amount) || 0;
+      b.balance = Number(b.balance || 0) - (tx.type === 'income' ? amt : -amt);
+    }
+
+    /* Theme */
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      if (theme === 'light') html.classList.remove('dark');
+      else html.classList.add('dark');
+      const lbl = document.getElementById('theme-btn-label');
+      if (lbl) lbl.textContent = theme === 'light' ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+    function toggleTheme() {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    }
+
+    /* Navigation & Profile Switcher */
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      const active = document.getElementById(`view-${tabId}`);
+      if (active) active.classList.remove('hidden');
+      renderNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setActiveProfile(pid) {
+      state.activeProfileId = pid;
+      saveState();
+    }
+
+    function collectReminders() {
+      const items = [];
+      filterByProfile(state.insurance).forEach(p => {
+        const d = daysUntil(p.renewalDate);
+        if (d <= 30) items.push({ type: 'Insurance', title: p.name, subtitle: `${p.provider} • ${formatINR(p.premium)}`, date: p.renewalDate, days: d, profileId: p.profileId, tab: 'insurance' });
+      });
+      filterByProfile(state.creditCards).forEach(c => {
+        if (c.status === 'Paid') return;
+        const d = daysUntil(c.dueDate);
+        if (d <= 30) items.push({ type: 'Credit Card', title: c.name, subtitle: `${c.issuer} • ${formatINR(c.bill)}`, date: c.dueDate, days: d, profileId: c.profileId, tab: 'creditCards' });
+      });
+      filterByProfile(state.loans).forEach(l => {
+        const d = daysUntil(l.nextEmiDate);
+        if (d <= 30) items.push({ type: 'Loan EMI', title: l.name, subtitle: `${l.lender} • ${formatINR(l.emi)}`, date: l.nextEmiDate, days: d, profileId: l.profileId, tab: 'loans' });
+      });
+      return items.sort((a, b) => a.days - b.days);
+    }
+
+    function renderNav() {
+      const remCount = collectReminders().filter(r => r.days <= 7).length;
+      const dNav = document.getElementById('desktop-nav');
+      dNav.innerHTML = NAV_ITEMS.map(item => `
+        <button class="nav-btn ${currentTab === item.id ? 'active' : ''}" onclick="switchTab('${item.id}')">
+          ${item.icon}
+          <span>${item.label}</span>
+          ${item.id === 'dashboard' && remCount > 0 ? `<span class="nav-badge">${remCount}</span>` : ''}
+        </button>
+      `).join('');
+
+      const mNav = document.getElementById('mobile-nav');
+      const mobileItems = NAV_ITEMS.filter(i => ['dashboard', 'bankAccounts', 'moneyManager', 'mutualFunds', 'creditCards', 'settings'].includes(i.id));
+      mNav.innerHTML = mobileItems.map(item => `
+        <button class="mobile-nav-btn ${currentTab === item.id ? 'active' : ''}" onclick="switchTab('${item.id}')">
+          ${item.icon}
+          <span>${item.short}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderProfileSelects() {
+      const options = `
+        <option value="all" ${state.activeProfileId === 'all' ? 'selected' : ''}>🌐 All Profiles</option>
+        ${state.profiles.map(p => `<option value="${escapeHTML(p.id)}" ${state.activeProfileId === p.id ? 'selected' : ''}>${escapeHTML(p.emoji)} ${escapeHTML(p.name)}</option>`).join('')}
+      `;
+      document.getElementById('desktop-profile-select').innerHTML = options;
+      document.getElementById('mobile-profile-select').innerHTML = options;
+    }
+
+    /* Modal System */
+    function openModal(title, bodyHTML, onSubmit = null) {
+      const root = document.getElementById('modal-root');
+      root.className = 'modal-backdrop';
+      root.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true">
+          <div class="modal-header">
+            <h3 class="modal-title">${escapeHTML(title)}</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+          </div>
+          <form id="modal-form">${bodyHTML}</form>
+        </div>
+      `;
+      const form = document.getElementById('modal-form');
+      if (onSubmit) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const fd = new FormData(form);
+          onSubmit(Object.fromEntries(fd.entries()));
+        });
+      }
+      root.onclick = e => { if (e.target === root) closeModal(); };
+    }
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.className = 'hidden';
+      root.innerHTML = '';
+    }
+    function confirmAction(title, msg, onYes) {
+      openModal(title, `
+        <p class="text-muted" style="font-size:13.5px;">${escapeHTML(msg)}</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-danger">Confirm</button>
+        </div>
+      `, () => { closeModal(); onYes(); });
+    }
+
+    function profileSelectHTML(selectedId) {
+      const pid = selectedId || (isAllProfiles() ? state.profiles[0].id : state.activeProfileId);
+      return `
+        <div class="form-group">
+          <label>Profile *</label>
+          <select name="profileId">${state.profiles.map(p => `<option value="${escapeHTML(p.id)}" ${p.id === pid ? 'selected' : ''}>${escapeHTML(p.emoji)} ${escapeHTML(p.name)}</option>`).join('')}</select>
+        </div>
+      `;
+    }
+
+    function bankOptionsHTML(profileId, selectedBankId) {
+      const list = state.bankAccounts.filter(b => b.profileId === profileId);
+      return `<option value="">None / Unlinked</option>` + list.map(b => {
+        const tail = b.last4 ? ` (••${escapeHTML(b.last4)})` : '';
+        return `<option value="${escapeHTML(b.id)}" ${b.id === selectedBankId ? 'selected' : ''}>${escapeHTML(b.accountName)}${tail} — ${formatINR(b.balance)}</option>`;
+      }).join('');
+    }
+
+    /* =====================================================================
+       TAB 1: DASHBOARD & REMINDER HUB
+       ===================================================================== */
+    function renderDashboard() {
+      const el = document.getElementById('view-dashboard');
+      const curMonth = new Date().toISOString().slice(0, 7);
+      const banks = filterByProfile(state.bankAccounts);
+      const mfs = filterByProfile(state.mutualFunds);
+      const ins = filterByProfile(state.insurance);
+      const ccs = filterByProfile(state.creditCards);
+      const lns = filterByProfile(state.loans);
+      const txs = filterByProfile(state.transactions).filter(t => (t.date || '').startsWith(curMonth));
+
+      const totalBank = banks.reduce((s, x) => s + Number(x.balance || 0), 0);
+      const totalMF = mfs.reduce((s, x) => s + Number(x.currentValue || 0), 0);
+      const totalCover = ins.reduce((s, x) => s + Number(x.sumAssured || 0), 0);
+      const monthInc = txs.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const monthExp = txs.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const pendingBills = ccs.filter(c => c.status !== 'Paid').reduce((s, c) => s + Number(c.bill || 0), 0);
+      const totalLoans = lns.reduce((s, l) => s + Number(l.outstanding || 0), 0);
+
+      const reminders = collectReminders();
+      const overdue = reminders.filter(r => r.days < 0);
+      const urgent = reminders.filter(r => r.days >= 0 && r.days <= 7);
+      const upcoming = reminders.filter(r => r.days > 7 && r.days <= 30);
+
+      const renderRemList = (arr, badgeLabel, badgeCls) => arr.map(r => `
+        <div class="reminder-item">
+          <div>
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="badge ${badgeCls}">${badgeLabel}</span>
+              <span class="badge b-indigo">${escapeHTML(r.type)}</span>
+              ${isAllProfiles() ? profileBadge(r.profileId) : ''}
+            </div>
+            <div style="font-weight:700;font-size:14px;margin-top:4px;">${escapeHTML(r.title)}</div>
+            <div class="text-muted" style="font-size:12px;">${escapeHTML(r.subtitle)} • Due ${formatShortDate(r.date)} (${r.days < 0 ? `${Math.abs(r.days)}d overdue` : r.days === 0 ? 'Today' : `in ${r.days}d`})</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('${r.tab}')">Open →</button>
+        </div>
+      `).join('');
+
+      el.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Dashboard & Reminders</h1>
+            <p class="page-sub">${isAllProfiles() ? 'Combined overview across all profiles' : `Viewing ${escapeHTML(getProfile(state.activeProfileId).name)}`} • Local Storage Only</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-outline" onclick="testNotification()">🔔 Test Notification</button>
+            <button class="btn btn-primary" onclick="openTxModal()">+ Log Expense</button>
+          </div>
+        </div>
+
+        <div class="grid grid-3 mb-3">
+          <div class="card kpi-card" onclick="switchTab('bankAccounts')">
+            <div class="kpi-label">Total Bank Balance</div>
+            <div class="kpi-val text-primary">${formatINR(totalBank)}</div>
+            <div class="kpi-meta">${banks.length} linked account${banks.length === 1 ? '' : 's'}</div>
+          </div>
+          <div class="card kpi-card" onclick="switchTab('mutualFunds')">
+            <div class="kpi-label">Mutual Fund Value</div>
+            <div class="kpi-val">${formatINR(totalMF)}</div>
+            <div class="kpi-meta">${mfs.length} active fund${mfs.length === 1 ? '' : 's'}</div>
+          </div>
+          <div class="card kpi-card" onclick="switchTab('insurance')">
+            <div class="kpi-label">Total Insurance Cover</div>
+            <div class="kpi-val text-success">${formatINR(totalCover)}</div>
+            <div class="kpi-meta">${ins.length} active polic${ins.length === 1 ? 'y' : 'ies'}</div>
+          </div>
+          <div class="card kpi-card" onclick="switchTab('moneyManager')">
+            <div class="kpi-label">Monthly Cash Flow (${curMonth})</div>
+            <div class="kpi-val ${monthInc - monthExp >= 0 ? 'text-success' : 'text-danger'}">${monthInc - monthExp >= 0 ? '+' : ''}${formatINR(monthInc - monthExp)}</div>
+            <div class="kpi-meta">In ${formatINR(monthInc)} • Out ${formatINR(monthExp)}</div>
+          </div>
+          <div class="card kpi-card" onclick="switchTab('creditCards')">
+            <div class="kpi-label">Pending Card Bills</div>
+            <div class="kpi-val text-warning">${formatINR(pendingBills)}</div>
+            <div class="kpi-meta">${ccs.filter(c => c.status !== 'Paid').length} unpaid card${ccs.filter(c => c.status !== 'Paid').length === 1 ? '' : 's'}</div>
+          </div>
+          <div class="card kpi-card" onclick="switchTab('loans')">
+            <div class="kpi-label">Total Loan Balance</div>
+            <div class="kpi-val text-danger">${formatINR(totalLoans)}</div>
+            <div class="kpi-meta">${lns.length} active loan${lns.length === 1 ? '' : 's'}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <div>
+              <h2 style="font-size:17px;font-weight:800;">Automated Reminder Hub</h2>
+              <p class="text-muted" style="font-size:12px;">Overdue, urgent (7 days), and upcoming (30 days) renewals, bills, and EMIs</p>
+            </div>
+            <span class="badge ${overdue.length ? 'b-rose' : urgent.length ? 'b-amber' : 'b-emerald'}">${reminders.length} Active</span>
+          </div>
+          ${reminders.length === 0 ? `<div class="empty-state">All clear! No renewals, bills, or EMIs due within the next 30 days.</div>` : `
+            <div class="grid" style="gap:10px;">
+              ${renderRemList(overdue, 'Overdue', 'b-rose')}
+              ${renderRemList(urgent, 'Urgent (≤7d)', 'b-amber')}
+              ${renderRemList(upcoming, 'Upcoming (≤30d)', 'b-sky')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function testNotification() {
+      if (!('Notification' in window)) {
+        showToast('Browser Notifications API is not supported here.', 'error');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        new Notification('FinVault Reminder', { body: `You have ${collectReminders().length} upcoming/overdue reminders.` });
+        showToast('Notification sent!');
+      } else {
+        Notification.requestPermission().then(perm => {
+          if (perm === 'granted') {
+            new Notification('FinVault Reminder', { body: 'Browser notifications are now enabled!' });
+            showToast('Notifications enabled!');
+          } else {
+            showToast('Notification permission denied.', 'error');
+          }
+        });
+      }
+    }
+
+    /* =====================================================================
+       TAB 2: BANK ACCOUNTS
+       ===================================================================== */
+    function renderBankAccounts() {
+      const el = document.getElementById('view-bankAccounts');
+      const curMonth = new Date().toISOString().slice(0, 7);
+      const accounts = filterByProfile(state.bankAccounts);
+      const txs = filterByProfile(state.transactions).filter(t => t.bankAccountId && (t.date || '').startsWith(curMonth));
+
+      const totalBal = accounts.reduce((s, a) => s + Number(a.balance || 0), 0);
+      const inflow = txs.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const outflow = txs.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+
+      el.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Bank Accounts</h1>
+            <p class="page-sub">Balances automatically sync when you log linked transactions in Money Manager</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-outline" onclick="openTxModal()">+ Log Entry</button>
+            <button class="btn btn-primary" onclick="openBankModal()">+ Add Bank Account</button>
+          </div>
+        </div>
+
+        <div class="grid grid-4 mb-3">
+          <div class="card"><div class="kpi-label">Total Bank Balance</div><div class="kpi-val text-primary">${formatINR(totalBal)}</div></div>
+          <div class="card"><div class="kpi-label">Number of Accounts</div><div class="kpi-val">${accounts.length}</div></div>
+          <div class="card"><div class="kpi-label">Linked Inflows (${curMonth})</div><div class="kpi-val text-success">+${formatINR(inflow)}</div></div>
+          <div class="card"><div class="kpi-label">Linked Outflows (${curMonth})</div><div class="kpi-val text-danger">-${formatINR(outflow)}</div></div>
+        </div>
+
+        ${accounts.length === 0 ? `<div class="card empty-state">No bank accounts yet. Click <strong>+ Add Bank Account</strong> to create one.</div>` : `
+          <div class="grid grid-2">
+            ${accounts.map(a => {
+              const c = COLORS[a.color] || COLORS.indigo;
+              const linked = state.transactions.filter(t => t.bankAccountId === a.id);
+              return `
+                <div class="card" style="border-top:3px solid ${c.hex};">
+                  <div class="flex justify-between items-center gap-2 flex-wrap">
+                    <div>
+                      <div class="flex items-center gap-1 flex-wrap">
+                        <span class="badge ${c.cls}">${escapeHTML(a.accountType)}</span>
+                        <strong style="font-size:15px;">${escapeHTML(a.accountName)}</strong>
+                        ${isAllProfiles() ? profileBadge(a.profileId) : ''}
+                      </div>
+                      <div class="text-muted" style="font-size:12px;margin-top:2px;">${escapeHTML(a.bankName)}${a.last4 ? ` • •••• ${escapeHTML(a.last4)}` : ''}</div>
+                    </div>
+                    <div class="text-right">
+                      <div class="kpi-label">Current Balance</div>
+                      <div style="font-size:21px;font-weight:800;" class="${a.balance < 0 ? 'text-danger' : ''}">${formatINR(a.balance)}</div>
+                    </div>
+                  </div>
+                  <div class="flex justify-between items-center flex-wrap gap-2 mt-3" style="padding-top:12px;border-top:1px solid var(--border);">
+                    <button class="btn btn-outline btn-sm" onclick="openBankLedger('${a.id}')">View Ledger (${linked.length})</button>
+                    <div class="flex gap-1">
+                      <button class="btn btn-outline btn-sm" onclick="openBankModal('${a.id}')">Edit</button>
+                      <button class="btn btn-danger btn-sm" onclick="deleteBank('${a.id}')">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function openBankModal(id = null) {
+      const ex = id ? state.bankAccounts.find(b => b.id === id) : {};
+      openModal(id ? 'Edit Bank Account' : 'Add Bank Account', `
+        ${profileSelectHTML(ex.profileId)}
+        <div class="form-row">
+          <div class="form-group"><label>Bank Name *</label><input required name="bankName" value="${escapeHTML(ex.bankName || '')}" placeholder="e.g. HDFC Bank" /></div>
+          <div class="form-group"><label>Account Name *</label><input required name="accountName" value="${escapeHTML(ex.accountName || '')}" placeholder="e.g. HDFC Salary" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Account Type *</label><select name="accountType">${BANK_TYPES.map(t => `<option ${ex.accountType === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+          <div class="form-group"><label>Last 4 Digits</label><input name="last4" maxlength="4" value="${escapeHTML(ex.last4 || '')}" placeholder="4821" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Current Balance (₹) *</label><input required type="number" step="any" name="balance" value="${ex.balance ?? 0}" /></div>
+          <div class="form-group"><label>Color Tag</label><select name="color">${Object.entries(COLORS).map(([k, v]) => `<option value="${k}" ${ex.color === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Account</button>
+        </div>
+      `, data => {
+        const rec = {
+          id: id || uid('ba'),
+          profileId: data.profileId,
+          bankName: data.bankName.trim(),
+          accountName: data.accountName.trim(),
+          accountType: data.accountType,
+          last4: String(data.last4 || '').replace(/\D/g, '').slice(-4),
+          balance: Number(data.balance) || 0,
+          color: COLORS[data.color] ? data.color : 'indigo'
+        };
+        if (id) {
+          const i = state.bankAccounts.findIndex(x => x.id === id);
+          if (i > -1) state.bankAccounts[i] = rec;
+        } else {
+          state.bankAccounts.push(rec);
+        }
+        closeModal();
+        saveState();
+        showToast(id ? 'Bank account updated.' : 'Bank account added!');
+      });
+    }
+
+    function openBankLedger(bankId) {
+      const b = getBank(bankId);
+      if (!b) return;
+      const txs = state.transactions.filter(t => t.bankAccountId === bankId).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      openModal(`${b.accountName} — Ledger`, `
+        <div class="card" style="background:var(--surface-2);margin-bottom:12px;">
+          <div class="flex justify-between items-center">
+            <div><strong>${escapeHTML(b.bankName)}</strong><div class="text-muted" style="font-size:12px;">${escapeHTML(b.accountType)}${b.last4 ? ` • •••• ${escapeHTML(b.last4)}` : ''}</div></div>
+            <div style="font-size:20px;font-weight:800;" class="text-primary">${formatINR(b.balance)}</div>
+          </div>
+        </div>
+        ${txs.length === 0 ? `<div class="empty-state">No transactions linked to this account yet.</div>` : `
+          <div class="grid" style="gap:8px;max-height:300px;overflow-y:auto;">
+            ${txs.map(t => `
+              <div class="reminder-item">
+                <div>
+                  <strong style="font-size:13px;">${escapeHTML(t.category)}</strong>
+                  <div class="text-muted" style="font-size:11.5px;">${formatShortDate(t.date)} • ${escapeHTML(t.paymentMode || '')}${t.note ? ` • ${escapeHTML(t.note)}` : ''}</div>
+                </div>
+                <strong class="${t.type === 'income' ? 'text-success' : 'text-danger'}">${t.type === 'income' ? '+' : '-'}${formatINR(t.amount)}</strong>
+              </div>
+            `).join('')}
+          </div>
+        `}
+        <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal()">Close</button></div>
+      `);
+    }
+
+    function deleteBank(id) {
+      const b = getBank(id);
+      if (!b) return;
+      confirmAction(`Delete "${b.accountName}"?`, 'Linked transactions in Money Manager will remain as unlinked entries.', () => {
+        state.transactions.forEach(t => { if (t.bankAccountId === id) t.bankAccountId = null; });
+        state.bankAccounts = state.bankAccounts.filter(x => x.id !== id);
+        saveState();
+        showToast('Bank account deleted.');
+      });
+    }
+
+    /* =====================================================================
+       TAB 3: MONEY MANAGER (DAILY EXPENSES & INCOME)
+       ===================================================================== */
+    function renderMoneyManager() {
+      const el = document.getElementById('view-moneyManager');
+      const allProfileTxs = filterByProfile(state.transactions);
+      const monthTxs = allProfileTxs.filter(t => !mmFilters.month || (t.date || '').startsWith(mmFilters.month));
+
+      const totalInc = monthTxs.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const totalExp = monthTxs.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const netCash = totalInc - totalExp;
+      const savingsRate = totalInc > 0 ? Math.round((netCash / totalInc) * 100) : 0;
+
+      // Category breakdown for expenses
+      const catMap = {};
+      monthTxs.filter(t => t.type === 'expense').forEach(t => { catMap[t.category] = (catMap[t.category] || 0) + Number(t.amount || 0); });
+      const catEntries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+
+      // Apply UI filters
+      const q = (mmFilters.search || '').toLowerCase();
+      const filtered = monthTxs.filter(t => {
+        if (mmFilters.type !== 'all' && t.type !== mmFilters.type) return false;
+        if (mmFilters.category !== 'all' && t.category !== mmFilters.category) return false;
+        if (q && !`${t.category} ${t.note || ''} ${t.paymentMode || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      el.innerHTML = `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Money Manager</h1>
+            <p class="page-sub">Track daily expenses & income with automatic bank account balance sync</p>
+          </div>
+          <button class="btn btn-primary" onclick="openTxModal()">+ Log Transaction</button>
+        </div>
+
+        <div class="grid grid-4 mb-3">
+          <div class="card"><div class="kpi-label">Total Income</div><div class="kpi-val text-success">${formatINR(totalInc)}</div></div>
+          <div class="card"><div class="kpi-label">Total Expenses</div><div class="kpi-val text-danger">${formatINR(totalExp)}</div></div>
+          <div class="card"><div class="kpi-label">Net Cash Flow</div><div class="kpi-val ${netCash >= 0 ? 'text-primary' : 'text-danger'}">${netCash >= 0 ? '+' : ''}${formatINR(netCash)}</div></div>
+          <div class="card"><div class="kpi-label">Savings Rate</div><div class="kpi-val">${savingsRate}%</div></div>
+        </div>
+
+        <div class="card mb-3">
+          <h3 style="font-size:15px;font-weight:800;margin-bottom:12px;">Spending by Category (${mmFilters.month || 'All'})</h3>
+          ${catEntries.length === 0 ? `<div class="text-muted" style="font-size:13px;">No expenses recorded for this month.</div>` : `
+            <div class="grid" style="gap:10px;">
+              ${catEntries.map(([cat, amt]) => {
+                const pct = totalExp > 0 ? Math.round((amt / totalExp) * 100) : 0;
+                return `
+                  <div>
+                    <div class="flex justify-between" style="font-size:12.5px;margin-bottom:4px;">
+                      <strong>${escapeHTML(cat)}</strong>
+                      <span>${formatINR(amt)} (${pct}%)</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <input type="month" value="${escapeHTML(mmFilters.month)}" onchange="mmFilters.month=this.value;renderMoneyManager();" />
+            <select onchange="mmFilters.type=this.value;renderMoneyManager();">
+              <option value="all" ${mmFilters.type === 'all' ? 'selected' : ''}>All Types</option>
+              <option value="expense" ${mmFilters.type === 'expense' ? 'selected' : ''}>Expenses</option>
+              <option value="income" ${mmFilters.type === 'income' ? 'selected' : ''}>Income</option>
+            </select>
+            <select onchange="mmFilters.category=this.value;renderMoneyManager();">
+              <option value="all" ${mmFilters.category === 'all' ? 'selected' : ''}>All Categories</option>
+              ${TX_CATEGORIES.map(c => `<option ${mmFilters.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+            <input placeholder="Search notes, mode, category..." value="${escapeHTML(mmFilters.search)}" oninput="mmFilters.search=this.value;renderMoneyManager();" />
+          </div>
+
+          <div class="table-wrap">
+            ${filtered.length === 0 ? `<div class="empty-state">No transactions match the current filters.</div>` : `
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Category & Details</th><th>Mode</th><th class="text-right">Amount</th><th class="text-right">Actions</th></tr>
+                </thead>
+                <tbody>
+                  ${filtered.map(t => `
+                    <tr>
+                      <td style="white-space:nowrap;">${formatShortDate(t.date)}</td>
+                      <td>
+                        <div class="flex items-center gap-1 flex-wrap">
+                          <span class="badge ${t.type === 'income' ? 'b-emerald' : 'b-indigo'}">${escapeHTML(t.category)}</span>
+                          ${t.bankAccountId ? bankBadge(t.bankAccountId) : ''}
+                          ${isAllProfiles() ? profileBadge(t.profileId) : ''}
+                        </div>
+                        <div class="text-muted" style="font-size:12px;margin-top:2px;">${escapeHTML(t.note || '—')}</div>
+                      </td>
+                      <td>${escapeHTML(t.paymentMode || '—')}</td>
+                      <td class="text-right" style="font-weight:800;white-space:nowrap;">
+                        <span class="${t.type === 'income' ? 'text-success' : 'text-danger'}">${t.type === 'income' ? '+' : '-'}${formatINR(t.amount)}</span>
+                      </td>
+                      <td class="text-right" style="white-space:nowrap;">
+                        <button class="btn btn-outline btn-sm" onclick="openTxModal('${t.id}')">Edit</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteTx('${t.id}')">Del</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function openTxModal(id = null) {
+      const ex = id ? state.transactions.find(t => t.id === id) : {};
+      const selPid = ex.profileId || (isAllProfiles() ? state.profiles[0].id : state.activeProfileId);
+      const type = ex.type || 'expense';
+      openModal(id ? 'Edit Transaction' : 'Log Transaction', `
+        <div class="form-group">
+          <label>Profile *</label>
+          <select name="profileId" onchange="const b=this.form.querySelector('[name=bankAccountId]'); if(b) b.innerHTML=bankOptionsHTML(this.value,'');">
+            ${state.profiles.map(p => `<option value="${escapeHTML(p.id)}" ${p.id === selPid ? 'selected' : ''}>${escapeHTML(p.emoji)} ${escapeHTML(p.name)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Type *</label>
+          <div class="radio-toggle">
+            <label><input type="radio" name="type" value="expense" ${type === 'expense' ? 'checked' : ''} /><span class="radio-pill">Expense</span></label>
+            <label><input type="radio" name="type" value="income" ${type === 'income' ? 'checked' : ''} /><span class="radio-pill">Income</span></label>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Amount (₹) *</label><input required type="number" step="any" min="0.01" name="amount" value="${ex.amount ?? ''}" /></div>
+          <div class="form-group"><label>Date *</label><input required type="date" name="date" value="${escapeHTML(ex.date || dateOffset(0))}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Category *</label><select name="category">${TX_CATEGORIES.map(c => `<option ${ex.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+          <div class="form-group"><label>Payment Mode *</label><select name="paymentMode">${PAYMENT_MODES.map(m => `<option ${ex.paymentMode === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+        </div>
+        <div class="form-group">
+          <label>Linked Bank Account <span class="text-muted" style="font-weight:400;">(optional — auto-updates balance)</span></label>
+          <select name="bankAccountId">${bankOptionsHTML(selPid, ex.bankAccountId || '')}</select>
+        </div>
+        <div class="form-group"><label>Notes</label><input name="note" value="${escapeHTML(ex.note || '')}" placeholder="Optional description" /></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      `, data => {
+        const rec = {
+          id: id || uid('tx'),
+          profileId: data.profileId,
+          type: data.type === 'income' ? 'income' : 'expense',
+          amount: Number(data.amount) || 0,
+          date: data.date,
+          category: data.category,
+          paymentMode: data.paymentMode,
+          bankAccountId: data.bankAccountId || null,
+          note: (data.note || '').trim()
+        };
+        if (id) {
+          const idx = state.transactions.findIndex(x => x.id === id);
+          if (idx > -1) {
+            revertTxFromBank(state.transactions[idx]);
+            state.transactions[idx] = rec;
+            applyTxToBank(rec);
+          }
+        } else {
+          state.transactions.push(rec);
+          applyTxToBank(rec);
+          mmFilters.month = (rec.date || '').slice(0, 7) || mmFilters.month;
+        }
+        closeModal();
+        saveState();
+        const bank = getBank(rec.bankAccountId);
+        showToast(bank ? `Saved! ${bank.accountName} balance: ${formatINR(bank.balance)}` : 'Transaction saved!');
+      });
+    }
+
+    function deleteTx(id) {
+      const t = state.transactions.find(x => x.id === id);
+      if (!t) return;
+      confirmAction('Delete transaction?', 'If linked to a bank account, the balance change will be reverted automatically.', () => {
+        revertTxFromBank(t);
+        state.transactions = state.transactions.filter(x => x.id !== id);
+        saveState();
+        showToast('Transaction deleted & balance updated.');
+      });
+    }
+
+    /* =====================================================================
+       TAB 4: MUTUAL FUNDS
+       ===================================================================== */
+    function renderMutualFunds() {
+      const el = document.getElementById('view-mutualFunds');
+      const funds = filterByProfile(state.mutualFunds);
+      const invested = funds.reduce((s, f) => s + Number(f.invested || 0), 0);
+      const current = funds.reduce((s, f) => s + Number(f.currentValue || 0), 0);
+      const absRet = current - invested;
+      const pctRet = invested > 0 ? ((absRet / invested) * 100).toFixed(1) : '0.0';
+
+      el.innerHTML = `
+        <div class="page-header">
+          <div><h1 class="page-title">Mutual Funds</h1><p class="page-sub">Track invested capital, current valuation, SIPs, and returns</p></div>
+          <button class="btn btn-primary" onclick="openMFModal()">+ Add Fund</button>
+        </div>
+        <div class="grid grid-4 mb-3">
+          <div class="card"><div class="kpi-label">Total Invested</div><div class="kpi-val">${formatINR(invested)}</div></div>
+          <div class="card"><div class="kpi-label">Current Value</div><div class="kpi-val text-primary">${formatINR(current)}</div></div>
+          <div class="card"><div class="kpi-label">Absolute Return</div><div class="kpi-val ${absRet >= 0 ? 'text-success' : 'text-danger'}">${absRet >= 0 ? '+' : ''}${formatINR(absRet)}</div></div>
+          <div class="card"><div class="kpi-label">Return %</div><div class="kpi-val ${absRet >= 0 ? 'text-success' : 'text-danger'}">${absRet >= 0 ? '+' : ''}${pctRet}%</div></div>
+        </div>
+        ${funds.length === 0 ? `<div class="card empty-state">No mutual funds added yet.</div>` : `
+          <div class="grid grid-2">
+            ${funds.map(f => {
+              const g = Number(f.currentValue) - Number(f.invested);
+              const gp = f.invested > 0 ? ((g / f.invested) * 100).toFixed(1) : '0.0';
+              return `
+                <div class="card">
+                  <div class="flex justify-between items-center gap-2 flex-wrap">
+                    <div>
+                      <div class="flex items-center gap-1 flex-wrap"><span class="badge b-indigo">${escapeHTML(f.category)}</span>${isAllProfiles() ? profileBadge(f.profileId) : ''}</div>
+                      <strong style="font-size:15px;display:block;margin-top:4px;">${escapeHTML(f.name)}</strong>
+                    </div>
+                    <div class="text-right"><strong style="font-size:18px;">${formatINR(f.currentValue)}</strong><div class="${g >= 0 ? 'text-success' : 'text-danger'}" style="font-size:12px;font-weight:700;">${g >= 0 ? '+' : ''}${formatINR(g)} (${gp}%)</div></div>
+                  </div>
+                  <div class="text-muted" style="font-size:12px;margin-top:10px;">Invested: ${formatINR(f.invested)} • SIP: ${f.sipAmount ? formatINR(f.sipAmount) : 'None'}${f.sipDate ? ` (Day ${escapeHTML(f.sipDate)})` : ''}${f.notes ? ` • ${escapeHTML(f.notes)}` : ''}</div>
+                  <div class="flex gap-1 mt-3">
+                    <button class="btn btn-outline btn-sm" onclick="openMFModal('${f.id}')">Edit</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteItem('mutualFunds','${f.id}','${escapeHTML(f.name)}')">Delete</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function openMFModal(id = null) {
+      const ex = id ? state.mutualFunds.find(x => x.id === id) : {};
+      openModal(id ? 'Edit Mutual Fund' : 'Add Mutual Fund', `
+        ${profileSelectHTML(ex.profileId)}
+        <div class="form-row">
+          <div class="form-group"><label>Fund Name *</label><input required name="name" value="${escapeHTML(ex.name || '')}" /></div>
+          <div class="form-group"><label>Category *</label><input required name="category" value="${escapeHTML(ex.category || 'Equity')}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Invested Amount (₹) *</label><input required type="number" step="any" name="invested" value="${ex.invested ?? ''}" /></div>
+          <div class="form-group"><label>Current Value (₹) *</label><input required type="number" step="any" name="currentValue" value="${ex.currentValue ?? ''}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Monthly SIP (₹)</label><input type="number" step="any" name="sipAmount" value="${ex.sipAmount ?? ''}" /></div>
+          <div class="form-group"><label>SIP Date (Day)</label><input name="sipDate" placeholder="e.g. 10" value="${escapeHTML(ex.sipDate || '')}" /></div>
+        </div>
+        <div class="form-group"><label>Folio / Notes</label><input name="notes" value="${escapeHTML(ex.notes || '')}" /></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+      `, data => {
+        const rec = { id: id || uid('mf'), profileId: data.profileId, name: data.name.trim(), category: data.category.trim(), invested: Number(data.invested) || 0, currentValue: Number(data.currentValue) || 0, sipAmount: Number(data.sipAmount) || 0, sipDate: data.sipDate.trim(), notes: data.notes.trim() };
+        if (id) { const i = state.mutualFunds.findIndex(x => x.id === id); if (i > -1) state.mutualFunds[i] = rec; } else state.mutualFunds.push(rec);
+        closeModal(); saveState(); showToast('Mutual fund saved!');
+      });
+    }
+
+    /* =====================================================================
+       TAB 5: INSURANCE & RENEWALS
+       ===================================================================== */
+    function renderInsurance() {
+      const el = document.getElementById('view-insurance');
+      const items = filterByProfile(state.insurance);
+      el.innerHTML = `
+        <div class="page-header">
+          <div><h1 class="page-title">Insurance & Renewals</h1><p class="page-sub">Track sum assured, premiums, and automated renewal countdowns</p></div>
+          <button class="btn btn-primary" onclick="openInsModal()">+ Add Policy</button>
+        </div>
+        ${items.length === 0 ? `<div class="card empty-state">No insurance policies added yet.</div>` : `
+          <div class="grid grid-2">
+            ${items.map(p => {
+              const d = daysUntil(p.renewalDate);
+              const badgeCls = d < 0 ? 'b-rose' : d <= 7 ? 'b-amber' : d <= 30 ? 'b-sky' : 'b-emerald';
+              const badgeTxt = d < 0 ? `${Math.abs(d)}d overdue` : d === 0 ? 'Due today' : `Renews in ${d}d`;
+              return `
+                <div class="card">
+                  <div class="flex justify-between items-center gap-2 flex-wrap">
+                    <div>
+                      <div class="flex items-center gap-1 flex-wrap"><span class="badge b-violet">${escapeHTML(p.type)}</span><span class="badge ${badgeCls}">${badgeTxt}</span>${isAllProfiles() ? profileBadge(p.profileId) : ''}</div>
+                      <strong style="font-size:15px;display:block;margin-top:4px;">${escapeHTML(p.name)}</strong>
+                      <div class="text-muted" style="font-size:12px;">${escapeHTML(p.provider)}</div>
+                    </div>
+                    <div class="text-right"><div class="kpi-label">Sum Assured</div><strong style="font-size:17px;" class="text-success">${formatINR(p.sumAssured)}</strong></div>
+                  </div>
+                  <div class="text-muted" style="font-size:12.5px;margin-top:10px;">Premium: <strong>${formatINR(p.premium)}</strong> • Renewal: <strong>${formatShortDate(p.renewalDate)}</strong></div>
+                  <div class="flex gap-1 mt-3">
+                    <button class="btn btn-outline btn-sm" onclick="openInsModal('${p.id}')">Edit</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteItem('insurance','${p.id}','${escapeHTML(p.name)}')">Delete</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function openInsModal(id = null) {
+      const ex = id ? state.insurance.find(x => x.id === id) : {};
+      openModal(id ? 'Edit Policy' : 'Add Insurance Policy', `
+        ${profileSelectHTML(ex.profileId)}
+        <div class="form-row">
+          <div class="form-group"><label>Policy Name *</label><input required name="name" value="${escapeHTML(ex.name || '')}" /></div>
+          <div class="form-group"><label>Provider *</label><input required name="provider" value="${escapeHTML(ex.provider || '')}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Type *</label><select name="type">${INS_TYPES.map(t => `<option ${ex.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+          <div class="form-group"><label>Renewal Date *</label><input required type="date" name="renewalDate" value="${escapeHTML(ex.renewalDate || dateOffset(30))}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Sum Assured (₹) *</label><input required type="number" step="any" name="sumAssured" value="${ex.sumAssured ?? ''}" /></div>
+          <div class="form-group"><label>Annual Premium (₹) *</label><input required type="number" step="any" name="premium" value="${ex.premium ?? ''}" /></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+      `, data => {
+        const rec = { id: id || uid('ins'), profileId: data.profileId, name: data.name.trim(), provider: data.provider.trim(), type: data.type, sumAssured: Number(data.sumAssured) || 0, premium: Number(data.premium) || 0, renewalDate: data.renewalDate };
+        if (id) { const i = state.insurance.findIndex(x => x.id === id); if (i > -1) state.insurance[i] = rec; } else state.insurance.push(rec);
+        closeModal(); saveState(); showToast('Policy saved!');
+      });
+    }
+
+    /* =====================================================================
+       TAB 6: CREDIT CARD BILLS
+       ===================================================================== */
+    function renderCreditCards() {
+      const el = document.getElementById('view-creditCards');
+      const cards = filterByProfile(state.creditCards);
+      el.innerHTML = `
+        <div class="page-header">
+          <div><h1 class="page-title">Credit Card Bills</h1><p class="page-sub">Track utilization and mark bills paid to auto-roll due dates forward</p></div>
+          <button class="btn btn-primary" onclick="openCCModal()">+ Add Card</button>
+        </div>
+        ${cards.length === 0 ? `<div class="card empty-state">No credit cards added yet.</div>` : `
+          <div class="grid grid-2">
+            ${cards.map(c => {
+              const util = c.limit > 0 ? Math.min(100, Math.round((c.bill / c.limit) * 100)) : 0;
+              const isPaid = c.status === 'Paid';
+              return `
+                <div class="card">
+                  <div class="flex justify-between items-center gap-2 flex-wrap">
+                    <div>
+                      <div class="flex items-center gap-1 flex-wrap"><span class="badge ${isPaid ? 'b-emerald' : 'b-amber'}">${escapeHTML(c.status)}</span>${isAllProfiles() ? profileBadge(c.profileId) : ''}</div>
+                      <strong style="font-size:15px;display:block;margin-top:4px;">${escapeHTML(c.name)}</strong>
+                      <div class="text-muted" style="font-size:12px;">${escapeHTML(c.issuer)} • Due ${formatShortDate(c.dueDate)}</div>
+                    </div>
+                    <div class="text-right"><div class="kpi-label">Bill Amount</div><strong style="font-size:18px;">${formatINR(c.bill)}</strong></div>
+                  </div>
+                  <div class="mt-3">
+                    <div class="flex justify-between" style="font-size:11.5px;margin-bottom:4px;"><span>Credit Utilization</span><strong>${util}% of ${formatINR(c.limit)}</strong></div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${util}%;background:${util > 70 ? 'var(--danger)' : util > 30 ? 'var(--warning)' : 'var(--success)'};"></div></div>
+                  </div>
+                  <div class="flex justify-between items-center flex-wrap gap-2 mt-3">
+                    <button class="btn btn-success btn-sm" onclick="markCardPaid('${c.id}')">✓ Mark as Paid (+1 Mo)</button>
+                    <div class="flex gap-1">
+                      <button class="btn btn-outline btn-sm" onclick="openCCModal('${c.id}')">Edit</button>
+                      <button class="btn btn-danger btn-sm" onclick="deleteItem('creditCards','${c.id}','${escapeHTML(c.name)}')">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function markCardPaid(id) {
+      const c = state.creditCards.find(x => x.id === id);
+      if (!c) return;
+      c.status = 'Paid';
+      c.dueDate = addOneMonth(c.dueDate);
+      saveState();
+      showToast(`"${c.name}" marked paid & rolled to ${formatShortDate(c.dueDate)}.`);
+    }
+
+    function openCCModal(id = null) {
+      const ex = id ? state.creditCards.find(x => x.id === id) : {};
+      openModal(id ? 'Edit Credit Card' : 'Add Credit Card', `
+        ${profileSelectHTML(ex.profileId)}
+        <div class="form-row">
+          <div class="form-group"><label>Card Name *</label><input required name="name" value="${escapeHTML(ex.name || '')}" /></div>
+          <div class="form-group"><label>Issuer *</label><input required name="issuer" value="${escapeHTML(ex.issuer || '')}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Credit Limit (₹) *</label><input required type="number" step="any" name="limit" value="${ex.limit ?? ''}" /></div>
+          <div class="form-group"><label>Current Bill (₹) *</label><input required type="number" step="any" name="bill" value="${ex.bill ?? 0}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Due Date *</label><input required type="date" name="dueDate" value="${escapeHTML(ex.dueDate || dateOffset(10))}" /></div>
+          <div class="form-group"><label>Status</label><select name="status"><option ${ex.status !== 'Paid' ? 'selected' : ''}>Unpaid</option><option ${ex.status === 'Paid' ? 'selected' : ''}>Paid</option></select></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+      `, data => {
+        const rec = { id: id || uid('cc'), profileId: data.profileId, name: data.name.trim(), issuer: data.issuer.trim(), limit: Number(data.limit) || 0, bill: Number(data.bill) || 0, dueDate: data.dueDate, status: data.status };
+        if (id) { const i = state.creditCards.findIndex(x => x.id === id); if (i > -1) state.creditCards[i] = rec; } else state.creditCards.push(rec);
+        closeModal(); saveState(); showToast('Credit card saved!');
+      });
+    }
+
+    /* =====================================================================
+       TAB 7: OUTSTANDING LOANS
+       ===================================================================== */
+    function renderLoans() {
+      const el = document.getElementById('view-loans');
+      const loans = filterByProfile(state.loans);
+      el.innerHTML = `
+        <div class="page-header">
+          <div><h1 class="page-title">Outstanding Loans</h1><p class="page-sub">Track principal payoff progress, interest rates, and EMI dates</p></div>
+          <button class="btn btn-primary" onclick="openLoanModal()">+ Add Loan</button>
+        </div>
+        ${loans.length === 0 ? `<div class="card empty-state">No loans tracked.</div>` : `
+          <div class="grid grid-2">
+            ${loans.map(l => {
+              const paid = Math.max(0, Number(l.principal) - Number(l.outstanding));
+              const pct = l.principal > 0 ? Math.min(100, Math.round((paid / l.principal) * 100)) : 0;
+              return `
+                <div class="card">
+                  <div class="flex justify-between items-center gap-2 flex-wrap">
+                    <div>
+                      <div class="flex items-center gap-1 flex-wrap"><span class="badge b-sky">${l.rate}% APR</span>${isAllProfiles() ? profileBadge(l.profileId) : ''}</div>
+                      <strong style="font-size:15px;display:block;margin-top:4px;">${escapeHTML(l.name)}</strong>
+                      <div class="text-muted" style="font-size:12px;">${escapeHTML(l.lender)} • EMI ${formatINR(l.emi)} due ${formatShortDate(l.nextEmiDate)}</div>
+                    </div>
+                    <div class="text-right"><div class="kpi-label">Outstanding</div><strong style="font-size:18px;" class="text-danger">${formatINR(l.outstanding)}</strong></div>
+                  </div>
+                  <div class="mt-3">
+                    <div class="flex justify-between" style="font-size:11.5px;margin-bottom:4px;"><span>Payoff Progress</span><strong>${pct}% (${formatINR(paid)} paid)</strong></div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:var(--success);"></div></div>
+                  </div>
+                  <div class="flex gap-1 mt-3">
+                    <button class="btn btn-outline btn-sm" onclick="openLoanModal('${l.id}')">Edit</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteItem('loans','${l.id}','${escapeHTML(l.name)}')">Delete</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function openLoanModal(id = null) {
+      const ex = id ? state.loans.find(x => x.id === id) : {};
+      openModal(id ? 'Edit Loan' : 'Add Loan', `
+        ${profileSelectHTML(ex.profileId)}
+        <div class="form-row">
+          <div class="form-group"><label>Loan Name *</label><input required name="name" value="${escapeHTML(ex.name || '')}" /></div>
+          <div class="form-group"><label>Lender *</label><input required name="lender" value="${escapeHTML(ex.lender || '')}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Principal Amount (₹) *</label><input required type="number" step="any" name="principal" value="${ex.principal ?? ''}" /></div>
+          <div class="form-group"><label>Outstanding Balance (₹) *</label><input required type="number" step="any" name="outstanding" value="${ex.outstanding ?? ''}" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Monthly EMI (₹) *</label><input required type="number" step="any" name="emi" value="${ex.emi ?? ''}" /></div>
+          <div class="form-group"><label>Interest Rate (% p.a.) *</label><input required type="number" step="any" name="rate" value="${ex.rate ?? ''}" /></div>
+        </div>
+        <div class="form-group"><label>Next EMI Due Date *</label><input required type="date" name="nextEmiDate" value="${escapeHTML(ex.nextEmiDate || dateOffset(10))}" /></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+      `, data => {
+        const rec = { id: id || uid('ln'), profileId: data.profileId, name: data.name.trim(), lender: data.lender.trim(), principal: Number(data.principal) || 0, outstanding: Number(data.outstanding) || 0, emi: Number(data.emi) || 0, rate: Number(data.rate) || 0, nextEmiDate: data.nextEmiDate };
+        if (id) { const i = state.loans.findIndex(x => x.id === id); if (i > -1) state.loans[i] = rec; } else state.loans.push(rec);
+        closeModal(); saveState(); showToast('Loan saved!');
+      });
+    }
+
+    function deleteItem(collection, id, name) {
+      confirmAction(`Delete "${name}"?`, 'This record will be permanently removed from localStorage.', () => {
+        state[collection] = state[collection].filter(x => x.id !== id);
+        saveState();
+        showToast('Deleted.');
+      });
+    }
+
+    /* =====================================================================
+       PROFILE MANAGER MODAL
+       ===================================================================== */
+    function openProfileManager() {
+      const listHTML = state.profiles.map(p => {
+        const c = COLORS[p.color] || COLORS.indigo;
+        return `
+          <div class="reminder-item">
+            <div class="flex items-center gap-2">
+              <span class="badge ${c.cls}" style="font-size:14px;padding:4px 8px;">${escapeHTML(p.emoji)}</span>
+              <div><strong>${escapeHTML(p.name)}</strong><div class="text-muted" style="font-size:11.5px;">${escapeHTML(p.relationship)}</div></div>
+            </div>
+            <div class="flex gap-1">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openProfileForm('${p.id}')">Edit</button>
+              ${state.profiles.length > 1 ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteProfile('${p.id}')">Delete</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      openModal('Manage Profiles', `
+        <div class="grid" style="gap:8px;margin-bottom:14px;">${listHTML}</div>
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button type="button" class="btn btn-primary" onclick="openProfileForm()">+ Add Custom Profile</button>
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Done</button>
+        </div>
+      `);
+    }
+
+    function openProfileForm(id = null) {
+      const ex = id ? state.profiles.find(p => p.id === id) : {};
+      openModal(id ? 'Edit Profile' : 'Add Custom Profile', `
+        <div class="form-group"><label>Profile Name *</label><input required name="name" value="${escapeHTML(ex.name || '')}" placeholder="e.g. Spouse, Kid, Parents" /></div>
+        <div class="form-row">
+          <div class="form-group"><label>Relationship</label><input name="relationship" value="${escapeHTML(ex.relationship || 'Family')}" /></div>
+          <div class="form-group"><label>Emoji Avatar</label><input name="emoji" value="${escapeHTML(ex.emoji || '🧑')}" maxlength="4" /></div>
+        </div>
+        <div class="form-group"><label>Badge Color</label><select name="color">${Object.entries(COLORS).map(([k, v]) => `<option value="${k}" ${ex.color === k ? 'selected' : ''}>${v.label}</option>`).join('')}</select></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="openProfileManager()">Back</button>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </div>
+      `, data => {
+        const rec = { id: id || uid('prof'), name: data.name.trim(), relationship: (data.relationship || 'Other').trim(), emoji: (data.emoji || '👤').trim(), color: COLORS[data.color] ? data.color : 'indigo' };
+        if (id) { const i = state.profiles.findIndex(x => x.id === id); if (i > -1) state.profiles[i] = rec; } else state.profiles.push(rec);
+        saveState();
+        openProfileManager();
+        showToast(id ? 'Profile updated.' : 'Profile created!');
+      });
+    }
+
+    function deleteProfile(id) {
+      if (state.profiles.length <= 1) return;
+      const p = getProfile(id);
+      confirmAction(`Delete profile "${p.name}"?`, 'All records linked to this profile will also be deleted.', () => {
+        state.bankAccounts = state.bankAccounts.filter(x => x.profileId !== id);
+        state.transactions = state.transactions.filter(x => x.profileId !== id);
+        state.mutualFunds = state.mutualFunds.filter(x => x.profileId !== id);
+        state.insurance = state.insurance.filter(x => x.profileId !== id);
+        state.creditCards = state.creditCards.filter(x => x.profileId !== id);
+        state.loans = state.loans.filter(x => x.profileId !== id);
+        state.profiles = state.profiles.filter(x => x.id !== id);
+        if (state.activeProfileId === id) state.activeProfileId = 'all';
+        saveState();
+        openProfileManager();
+        showToast('Profile deleted.');
+      });
+    }
+
+    /* =====================================================================
+       TAB 8: PRIVACY & SETTINGS
+       ===================================================================== */
+    function renderSettings() {
+      const el = document.getElementById('view-settings');
+      const isDark = document.documentElement.classList.contains('dark');
+      el.innerHTML = `
+        <div class="page-header">
+          <div><h1 class="page-title">Privacy & Settings</h1><p class="page-sub">All data stays strictly inside your browser's localStorage</p></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:800;">Appearance</h3>
+            <p class="text-muted" style="font-size:12.5px;margin:6px 0 12px;">Current theme: <strong>${isDark ? 'Dark Mode' : 'Light Mode'}</strong></p>
+            <button class="btn btn-primary" onclick="toggleTheme();renderSettings();">Toggle Dark / Light Mode</button>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:800;">Profiles</h3>
+            <p class="text-muted" style="font-size:12.5px;margin:6px 0 12px;">Currently managing <strong>${state.profiles.length}</strong> profile(s).</p>
+            <button class="btn btn-outline" onclick="openProfileManager()">Open Profile Manager</button>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:800;">JSON Backup & Restore</h3>
+            <p class="text-muted" style="font-size:12.5px;margin:6px 0 12px;">Export your entire vault or restore a previous backup (auto-migrates older schemas).</p>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="exportJSON()">⬇ Export JSON</button>
+              <label class="btn btn-outline" style="cursor:pointer;">
+                ⬆ Import JSON
+                <input type="file" accept=".json,application/json" style="display:none;" onchange="importJSON(event)" />
+              </label>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:800;color:var(--danger);">Data Management</h3>
+            <p class="text-muted" style="font-size:12.5px;margin:6px 0 12px;">Clear records for the active profile or wipe everything permanently.</p>
+            <div class="btn-group">
+              ${!isAllProfiles() ? `<button class="btn btn-danger" onclick="clearActiveProfile()">Clear Active Profile</button>` : ''}
+              <button class="btn btn-danger" onclick="wipeAllData()">Wipe All Local Data</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `finvault-backup-${dateOffset(0)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported as JSON.');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = normalizeState(parsed);
+          saveState();
+          showToast('Backup restored successfully!');
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearActiveProfile() {
+      if (isAllProfiles()) return;
+      const p = getProfile(state.activeProfileId);
+      confirmAction(`Clear all data for "${p.name}"?`, 'The profile itself will stay, but all its linked records will be removed.', () => {
+        const pid = p.id;
+        state.bankAccounts = state.bankAccounts.filter(x => x.profileId !== pid);
+        state.transactions = state.transactions.filter(x => x.profileId !== pid);
+        state.mutualFunds = state.mutualFunds.filter(x => x.profileId !== pid);
+        state.insurance = state.insurance.filter(x => x.profileId !== pid);
+        state.creditCards = state.creditCards.filter(x => x.profileId !== pid);
+        state.loans = state.loans.filter(x => x.profileId !== pid);
+        saveState();
+        showToast(`Cleared data for ${p.name}.`);
+      });
+    }
+
+    function wipeAllData() {
+      confirmAction('Wipe ALL local data?', 'This clears your localStorage and resets FinVault to a clean single profile.', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = getDefaultData();
+        saveState();
+        showToast('All local data wiped.');
+      });
+    }
+
+    /* Master Render & Init */
+    function renderAll() {
+      renderProfileSelects();
+      renderNav();
+      renderDashboard();
+      renderBankAccounts();
+      renderMoneyManager();
+      renderMutualFunds();
+      renderInsurance();
+      renderCreditCards();
+      renderLoans();
+      renderSettings();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+      applyTheme(savedTheme);
+      state = loadState();
+      renderAll();
+      switchTab('dashboard');
+    });
+  </script>
+</body>
+</html>
